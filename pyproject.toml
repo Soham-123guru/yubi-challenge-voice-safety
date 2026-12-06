@@ -1,0 +1,26 @@
+[project]
+name = "yubi-voice-safety-audit"
+version = "1.0.0"
+description = "High-throughput AI Voice Agent Safety & Formal Invariant Verification Framework (100k+ calls/day)"
+readme = "README.md"
+requires-python = "==3.11.*"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.4",
+]
+
+[project.scripts]
+voice-audit = "voice_audit.cli:main"
+
+[build-system]
+requires = ["setuptools==75.6.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
